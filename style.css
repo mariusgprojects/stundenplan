@@ -1,0 +1,80 @@
+/* Gleiche Farben und Schriften wie die App (siehe index.html und DesignSystem).
+   Schriften liegen lokal (OFL), damit keine Anfrage an Google Fonts geht. */
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 400; font-display: swap; src: url('fonts/IBMPlexMono-Regular.ttf') format('truetype'); }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 600; font-display: swap; src: url('fonts/IBMPlexMono-SemiBold.ttf') format('truetype'); }
+@font-face { font-family: 'IBM Plex Mono'; font-weight: 700; font-display: swap; src: url('fonts/IBMPlexMono-Bold.ttf') format('truetype'); }
+@font-face { font-family: 'Silkscreen'; font-weight: 700; font-display: swap; src: url('fonts/Silkscreen-Bold.ttf') format('truetype'); }
+:root {
+  --bg: #F3F3EE; --page: #ECECE7; --card: #FFFFFF; --ink: #1B1D2E; --muted: #4E5165;
+  --line: #DCDDE3; --border: #C9CBD4; --accent: #3343C8; --accent-soft: #E3E6F7;
+  --accent-shadow: #BFC6F2; --danger: #A3441B; --ok: #2F6F63;
+  --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --pixel: 'Silkscreen', 'IBM Plex Mono', monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #12131C; --page: #181A25; --card: #1E2030; --ink: #ECECF2; --muted: #A4A7B8;
+    --line: #2C2F42; --border: #3A3D52; --accent: #8D99FF; --accent-soft: #262B52;
+    --accent-shadow: #2B3070; --danger: #F08A5D; --ok: #6CC4B2;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--mono); font-size: 15px; line-height: 1.55;
+}
+main { max-width: 640px; margin: 0 auto; padding: 32px 20px 64px; }
+a { color: var(--accent); text-underline-offset: 3px; }
+h1, h2, h3 { line-height: 1.25; }
+h1 {
+  font-family: var(--pixel); font-weight: 700; color: var(--accent);
+  text-shadow: 4px 4px 0 var(--accent-shadow); font-size: 30px; margin: 8px 0 12px;
+}
+h2 { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 32px 0 8px; }
+h3 { font-size: 15px; margin: 20px 0 4px; }
+p, li { color: var(--ink); }
+.lead { color: var(--muted); margin-top: 0; }
+.cap { font-size: 11px; font-weight: 600; letter-spacing: .08em; color: var(--muted); text-transform: uppercase; margin: 0; }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: 18px; margin: 16px 0;
+}
+nav.top { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; font-weight: 600; }
+nav.top a { text-decoration: none; }
+nav.top a[aria-current="page"] { color: var(--ink); text-decoration: underline; }
+footer { max-width: 640px; margin: 0 auto; padding: 0 20px 40px; font-size: 12px; color: var(--muted); }
+footer a { color: var(--muted); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 6px; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 600; }
+code { font-size: 13px; background: var(--accent-soft); padding: 1px 5px; border-radius: 5px; }
+
+/* Formular */
+form { display: grid; gap: 14px; }
+label { display: grid; gap: 6px; font-size: 13px; font-weight: 600; }
+label small { font-weight: 400; color: var(--muted); }
+input, textarea, select {
+  width: 100%; font: inherit; color: var(--ink); background: var(--card);
+  border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
+}
+textarea { min-height: 160px; resize: vertical; }
+input:focus-visible, textarea:focus-visible, select:focus-visible, button:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+.segmented { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--page); border-radius: 12px; padding: 4px; }
+.segmented input { position: absolute; opacity: 0; pointer-events: none; }
+.segmented label { text-align: center; padding: 10px; border-radius: 9px; cursor: pointer; }
+.segmented input:checked + label { background: var(--card); color: var(--accent); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.btn {
+  height: 48px; border: 0; border-radius: 10px; background: var(--accent); color: #fff;
+  font: inherit; font-weight: 700; cursor: pointer; padding: 0 18px;
+}
+@media (prefers-color-scheme: dark) { .btn { color: #12131C; } }
+.btn[disabled] { opacity: .6; cursor: progress; }
+.hint { font-size: 12px; color: var(--muted); margin: 0; }
+.status { margin: 0; font-weight: 600; }
+.status.ok { color: var(--ok); }
+.status.err { color: var(--danger); }
+.meta { font-size: 12px; color: var(--muted); background: var(--page); border-radius: 10px; padding: 10px 12px; }
+.honey { position: absolute; left: -9999px; }
